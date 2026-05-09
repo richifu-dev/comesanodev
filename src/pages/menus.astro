@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { menusEjemplo } from '../data/menus.js';
+
+const colorMap = {
+  forest: {
+    bg: 'bg-forest-50',
+    border: 'border-forest-200',
+    accent: 'text-forest-700',
+    chip: 'bg-forest-100 text-forest-800',
+  },
+  terracotta: {
+    bg: 'bg-terracotta-50',
+    border: 'border-terracotta-200',
+    accent: 'text-terracotta-500',
+    chip: 'bg-terracotta-100 text-terracotta-600',
+  },
+  sage: {
+    bg: 'bg-sage-50',
+    border: 'border-sage-200',
+    accent: 'text-sage-600',
+    chip: 'bg-sage-100 text-sage-600',
+  },
+};
+---
+
+<BaseLayout
+  title="Menús sanos de ejemplo"
+  description="Cinco menús sanos distintos para inspirarte: mediterráneo, alto en proteína, vegetariano, familiar y económico. Cada uno con desayuno, comida, merienda y cena."
+>
+  <section class="pt-16 md:pt-24 pb-12">
+    <div class="container-narrow">
+      <span class="eyebrow">Inspiración real</span>
+      <h1 class="text-5xl md:text-6xl lg:text-7xl leading-[0.95] mb-6">
+        Cinco maneras
+        <br />
+        <span class="italic text-terracotta-400">de comer bien.</span>
+      </h1>
+      <p class="text-lg text-ink-500 max-w-2xl leading-relaxed">
+        No hay una sola forma de alimentarse sano. Aquí tienes cinco propuestas
+        distintas, cada una con su lógica y su sabor. Elige la que mejor encaje
+        contigo, o combínalas a tu manera.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-24">
+    <div class="container-narrow space-y-8">
+      {
+        menusEjemplo.map((menu, idx) => {
+          const c = colorMap[menu.color] || colorMap.forest;
+          const items = [
+            { hora: 'Desayuno', icono: '☼', texto: menu.desayuno },
+            { hora: 'Comida', icono: '◐', texto: menu.comida },
+            { hora: 'Merienda', icono: '◑', texto: menu.merienda },
+            { hora: 'Cena', icono: '☾', texto: menu.cena },
+          ];
+          return (
+            <article
+              class={`reveal rounded-3xl ${c.bg} ${c.border} border p-8 md:p-12 grain relative overflow-hidden`}
+              id={menu.id}
+            >
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+                <header class="md:col-span-4">
+                  <span class={`inline-block text-xs font-semibold uppercase tracking-widest ${c.accent} mb-3`}>
+                    Menú {idx + 1} · {menu.eslogan}
+                  </span>
+                  <h2 class="text-3xl md:text-4xl mb-4 leading-tight">
+                    {menu.nombre}
+                  </h2>
+                  <p class="text-ink-500 leading-relaxed text-[15px]">
+                    {menu.descripcion}
+                  </p>
+                </header>
+
+                <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  {items.map((item) => (
+                    <div class="bg-cream-50/80 rounded-2xl p-5 border border-cream-200/60">
+                      <div class="flex items-center gap-2 mb-2">
+                        <span class={`text-2xl ${c.accent}`} aria-hidden="true">
+                          {item.icono}
+                        </span>
+                        <span class={`text-xs font-semibold uppercase tracking-widest ${c.chip} px-2 py-0.5 rounded-full`}>
+                          {item.hora}
+                        </span>
+                      </div>
+                      <p class="text-ink-700 text-[15px] leading-relaxed">{item.texto}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- CTA al generador -->
+  <section class="pb-24">
+    <div class="container-narrow">
+      <div class="rounded-3xl bg-forest-700 text-cream-50 p-10 md:p-14 grain relative overflow-hidden reveal">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <span class="eyebrow text-terracotta-200">¿Quieres uno hecho a tu medida?</span>
+            <h2 class="text-3xl md:text-4xl text-cream-50 mb-4 leading-tight">
+              Estos son ejemplos. <br />
+              <span class="italic text-terracotta-200">Lo tuyo lo crea la IA.</span>
+            </h2>
+            <p class="text-cream-200/85 leading-relaxed">
+              Indica qué te gusta, qué quieres evitar y cuánto tiempo tienes para
+              cocinar. Recibirás un menú semanal completo con lista de la compra.
+            </p>
+          </div>
+          <div class="md:text-right">
+            <a href="/generador" class="btn-primary bg-cream-50 !text-forest-900 hover:bg-cream-100">
+              Generar mi menú
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

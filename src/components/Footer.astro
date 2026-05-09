@@ -1,0 +1,59 @@
+---
+/**
+ * Footer común. Incluye enlaces, aviso legal y nota de privacidad.
+ */
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 bg-forest-900 text-cream-100 grain">
+  <div class="container-wide py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M4 28C4 14 14 4 28 4C28 18 18 28 4 28Z" fill="#aecdb1" />
+            <path d="M4 28C12 20 20 12 28 4" stroke="#162b1d" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          <span class="font-display text-2xl text-cream-50">comesano</span>
+        </div>
+        <p class="text-cream-200/80 text-sm max-w-md leading-relaxed">
+          Una guía práctica y cercana para comer bien sin complicarte. Recomendaciones,
+          menús reales y un generador con IA que se adapta a tu vida.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-widest text-terracotta-200 mb-4">
+          Explorar
+        </h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/" class="hover:text-terracotta-200 transition-colors">Inicio</a></li>
+          <li><a href="/recomendaciones" class="hover:text-terracotta-200 transition-colors">Recomendaciones</a></li>
+          <li><a href="/menus" class="hover:text-terracotta-200 transition-colors">Menús de ejemplo</a></li>
+          <li><a href="/generador" class="hover:text-terracotta-200 transition-colors">Generador con IA</a></li>
+          <li><a href="/contacto" class="hover:text-terracotta-200 transition-colors">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-widest text-terracotta-200 mb-4">
+          Legal
+        </h3>
+        <ul class="space-y-2 text-sm text-cream-200/80">
+          <li>Aviso legal</li>
+          <li>Política de privacidad</li>
+          <li>Política de cookies</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-forest-700/60 flex flex-col md:flex-row gap-4 justify-between text-xs text-cream-200/60">
+      <p>© {year} Comesano. Todos los derechos reservados.</p>
+      <p class="md:max-w-xl md:text-right">
+        La información de este sitio tiene carácter divulgativo y no sustituye el consejo
+        profesional de un nutricionista o médico. Si tienes una condición de salud,
+        consulta siempre con un profesional cualificado.
+      </p>
+    </div>
+  </div>
+</footer>

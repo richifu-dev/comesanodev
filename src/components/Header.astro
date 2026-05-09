@@ -1,0 +1,108 @@
+---
+/**
+ * Header con navegación. Mobile-first con menú hamburguesa.
+ */
+const navItems = [
+  { href: '/', label: 'Inicio' },
+  { href: '/recomendaciones', label: 'Recomendaciones' },
+  { href: '/menus', label: 'Menús' },
+  { href: '/generador', label: 'Generador IA' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header class="sticky top-0 z-40 border-b border-forest-100/50 bg-cream-50/80 backdrop-blur-md">
+  <div class="container-wide flex items-center justify-between h-16 md:h-20">
+    <a href="/" class="flex items-center gap-2 group" aria-label="Comesano - inicio">
+      <!-- Logo: una hoja minimalista -->
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path
+          d="M4 28C4 14 14 4 28 4C28 18 18 28 4 28Z"
+          fill="currentColor"
+          class="text-forest-700 group-hover:text-forest-500 transition-colors"
+        />
+        <path
+          d="M4 28C12 20 20 12 28 4"
+          stroke="#fdfbf6"
+          stroke-width="1.2"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span class="font-display text-2xl font-medium tracking-tightest text-forest-900">
+        comesano
+      </span>
+    </a>
+
+    <!-- Nav desktop -->
+    <nav class="hidden md:flex items-center gap-1" aria-label="Principal">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'px-4 py-2 rounded-full text-sm font-medium tracking-tight transition-colors',
+              isActive(item.href)
+                ? 'bg-forest-700 text-cream-50'
+                : 'text-ink-700 hover:bg-forest-50 hover:text-forest-800',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Menú mobile toggle -->
+    <button
+      id="mobile-menu-toggle"
+      class="md:hidden p-2 rounded-lg hover:bg-forest-50 transition-colors"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Nav mobile (oculto por defecto) -->
+  <nav
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-forest-100/50 bg-cream-50"
+    aria-label="Principal móvil"
+  >
+    <div class="container-wide py-4 flex flex-col gap-1">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'px-4 py-3 rounded-lg text-base font-medium transition-colors',
+              isActive(item.href)
+                ? 'bg-forest-700 text-cream-50'
+                : 'text-ink-700 hover:bg-forest-50',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+</script>

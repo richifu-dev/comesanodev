@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MenuGenerator from '../components/MenuGenerator.jsx';
+---
+
+<BaseLayout
+  title="Generador de menú semanal con IA"
+  description="Cuéntanos tus preferencias y nuestro generador con inteligencia artificial creará un menú semanal personalizado, con lista de la compra y consejos de preparación."
+>
+  <section class="pt-16 md:pt-24 pb-12">
+    <div class="container-narrow">
+      <span class="eyebrow">El plato fuerte</span>
+      <h1 class="text-5xl md:text-6xl lg:text-7xl leading-[0.95] mb-6">
+        Tu menú semanal,
+        <br />
+        <span class="italic text-terracotta-400">a tu medida.</span>
+      </h1>
+      <p class="text-lg text-ink-500 max-w-2xl leading-relaxed mb-2">
+        Indica tus preferencias en seis pasos y nuestra IA creará un menú completo
+        de lunes a domingo. Tendrás también la lista de la compra agrupada y consejos
+        prácticos para organizarte.
+      </p>
+      <p class="text-sm text-ink-500/70">
+        Es gratis, no necesitas registrarte y tarda menos de un minuto.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-24">
+    <div class="container-narrow">
+      <MenuGenerator client:load />
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="py-20 bg-cream-100/60 border-y border-forest-100/60 grain">
+    <div class="container-narrow">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="eyebrow">Cómo funciona</span>
+        <h2 class="text-3xl md:text-4xl">Tres pasos. Sin trampa.</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="text-center">
+          <div class="font-display italic text-5xl text-terracotta-400 mb-3">01</div>
+          <h3 class="text-xl mb-2">Tus preferencias</h3>
+          <p class="text-ink-500 text-sm leading-relaxed">
+            Indicas tipo de alimentación, gustos, alimentos a evitar, número de comidas,
+            objetivo y tiempo disponible.
+          </p>
+        </div>
+        <div class="text-center">
+          <div class="font-display italic text-5xl text-terracotta-400 mb-3">02</div>
+          <h3 class="text-xl mb-2">La IA prepara tu menú</h3>
+          <p class="text-ink-500 text-sm leading-relaxed">
+            Una IA analiza tus respuestas y diseña una semana entera de comidas que
+            encajen contigo. Tarda unos segundos.
+          </p>
+        </div>
+        <div class="text-center">
+          <div class="font-display italic text-5xl text-terracotta-400 mb-3">03</div>
+          <h3 class="text-xl mb-2">Lo recibes todo</h3>
+          <p class="text-ink-500 text-sm leading-relaxed">
+            Menú completo de lunes a domingo, lista de la compra agrupada y consejos
+            para organizarte la semana.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Optimización para impresión del menú */
+  @media print {
+    header, footer { display: none !important; }
+    section { padding: 0 !important; }
+  }
+</style>

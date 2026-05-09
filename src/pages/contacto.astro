@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.jsx';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="¿Tienes una pregunta, sugerencia o quieres colaborar con Comesano? Escríbenos. Leemos todos los mensajes."
+>
+  <section class="pt-16 md:pt-24 pb-12">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <span class="eyebrow">Hablemos</span>
+          <h1 class="text-5xl md:text-6xl leading-[0.95] mb-6">
+            ¿Nos
+            <span class="italic text-terracotta-400">cuentas</span>?
+          </h1>
+          <p class="text-lg text-ink-500 leading-relaxed mb-8">
+            Tanto si tienes una pregunta sobre el contenido, una sugerencia de mejora,
+            quieres colaborar o simplemente saludar, este es el sitio. Leemos todos
+            los mensajes.
+          </p>
+
+          <div class="space-y-6 pt-6 border-t border-forest-100">
+            <div>
+              <h3 class="text-sm font-semibold uppercase tracking-widest text-terracotta-400 mb-2">
+                Tiempo de respuesta
+              </h3>
+              <p class="text-ink-500 text-[15px]">
+                Solemos responder en menos de 48 horas laborables. Si no recibes nada
+                en una semana, revisa tu carpeta de spam o vuelve a escribirnos.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-semibold uppercase tracking-widest text-terracotta-400 mb-2">
+                Importante
+              </h3>
+              <p class="text-ink-500 text-[15px]">
+                No proporcionamos consejo nutricional individualizado por mensaje. Si
+                tienes una condición de salud o necesitas un plan personalizado, te
+                recomendamos consultar con un nutricionista colegiado.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ContactForm client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const recomendaciones = [
+  {
+    numero: '01',
+    titulo: 'Prioriza alimentos frescos',
+    resumen:
+      'Frutas, verduras, legumbres, pescado, carnes magras, huevos, frutos secos. Cuanto más cerca esté un alimento de su forma original, mejor.',
+    tip:
+      'Si la lista de ingredientes de algo es más larga que esta tarjeta, probablemente no sea fresco.',
+  },
+  {
+    numero: '02',
+    titulo: 'Reduce los ultraprocesados',
+    resumen:
+      'No hace falta eliminarlos del todo. Basta con que dejen de ser la base de tu alimentación. Disfrútalos como excepción, no como rutina.',
+    tip:
+      'Empieza por los más obvios: refrescos azucarados, bollería industrial y precocinados con largas listas de ingredientes.',
+  },
+  {
+    numero: '03',
+    titulo: 'Bebe suficiente agua',
+    resumen:
+      'Entre 1,5 y 2 litros al día para la mayoría de adultos. Más si hace calor o haces ejercicio. El agua tiene que ser tu bebida principal.',
+    tip:
+      'Lleva siempre una botella reutilizable contigo. Si no la ves, no bebes.',
+  },
+  {
+    numero: '04',
+    titulo: 'Planifica las comidas',
+    resumen:
+      'Diez minutos de planificación los domingos te ahorran decenas de decisiones improvisadas durante la semana. Y las decisiones improvisadas casi nunca son las más sanas.',
+    tip:
+      'Apunta solo cenas y comidas de los días laborables. Deja el fin de semana flexible.',
+  },
+  {
+    numero: '05',
+    titulo: 'Aprende a leer etiquetas',
+    resumen:
+      'Mira los ingredientes (cuanto menos, mejor) y la cantidad de azúcares por cada 100 gramos. Esos dos datos te dicen casi todo lo que necesitas saber.',
+    tip:
+      'Si entre los tres primeros ingredientes hay azúcar, jarabe o algo similar, ese producto es básicamente un dulce.',
+  },
+  {
+    numero: '06',
+    titulo: 'Más fruta, verdura y legumbres',
+    resumen:
+      'La mitad de tu plato debería ser color: lechuga, tomate, brócoli, zanahoria, lo que sea. Y come legumbres al menos tres veces por semana.',
+    tip:
+      'Las legumbres en bote ya cocidas son un ahorro enorme de tiempo. Enjuágalas y listo.',
+  },
+  {
+    numero: '07',
+    titulo: 'Frutos secos y cereales integrales',
+    resumen:
+      'Un puñado de frutos secos al día (sin sal añadida) y elige integral cuando puedas: pan, arroz, pasta, avena. La diferencia en saciedad es notable.',
+    tip:
+      'Compra los frutos secos al natural y a granel. Salen más baratos y son más sanos.',
+  },
+  {
+    numero: '08',
+    titulo: 'Vigila los azúcares añadidos',
+    resumen:
+      'Están donde menos te lo esperas: salsas, yogures de sabores, panes de molde, cereales del desayuno. Son los que sobran, no la fruta.',
+    tip:
+      'La OMS recomienda no superar los 25 gramos al día. Una lata de refresco ya tiene casi 35.',
+  },
+  {
+    numero: '09',
+    titulo: 'Mantén horarios regulares',
+    resumen:
+      'Tu cuerpo funciona mejor cuando sabe cuándo va a comer. Intenta respetar más o menos las mismas horas de comida cada día.',
+    tip:
+      'Si saltarte el desayuno te funciona, hazlo. Si no, no te fuerces. Lo importante es la regularidad.',
+  },
+  {
+    numero: '10',
+    titulo: 'Disfruta del proceso',
+    resumen:
+      'Comer es uno de los grandes placeres de la vida. Cocinar, compartir mesa, probar cosas nuevas. La alimentación sana no debe quitarte eso, sino devolvértelo.',
+    tip:
+      'Una comida “mala” no arruina nada. Una buena tampoco lo arregla todo. Lo que cuenta es la suma.',
+  },
+];
+
+const situaciones = [
+  {
+    titulo: 'Comer sano trabajando',
+    consejos: [
+      'Prepara dos o tres tuppers el domingo. Te ahorrarán muchas decisiones malas a las 14:00.',
+      'Ten siempre fruta y frutos secos en el cajón del escritorio. Es lo mejor para evitar la máquina de vending.',
+      'Si comes fuera, busca platos con verdura visible y proteína identificable. Y bebe agua, no refresco.',
+    ],
+  },
+  {
+    titulo: 'Comer sano viajando',
+    consejos: [
+      'En aeropuertos y estaciones, los supermercados suelen tener mejores opciones que la zona de comida rápida.',
+      'Lleva snacks decentes en la mochila: fruta, barritas con pocos ingredientes, frutos secos.',
+      'Cuando llegues a destino, haz una primera compra básica: fruta, yogur, pan integral, hummus. Te salva los desayunos y las cenas.',
+    ],
+  },
+  {
+    titulo: 'Comer sano con poco tiempo',
+    consejos: [
+      'Diez minutos pueden bastar: una tortilla francesa con tomate y pan integral es una cena perfecta.',
+      'Las verduras congeladas son tan nutritivas como las frescas y se cocinan en cinco minutos. Aprovéchalas.',
+      'Aprende cuatro o cinco recetas rápidas que te salgan bien y rota entre ellas. No hace falta inventar nada nuevo cada día.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Recomendaciones para comer sano cada día"
+  description="Diez recomendaciones prácticas para mejorar tu alimentación día a día. Consejos claros, sin tecnicismos, adaptados a tu vida real."
+>
+  <!-- Encabezado -->
+  <section class="pt-16 md:pt-24 pb-16">
+    <div class="container-narrow">
+      <span class="eyebrow">Guía esencial</span>
+      <h1 class="text-5xl md:text-6xl lg:text-7xl leading-[0.95] mb-6">
+        Diez recomendaciones <br />
+        <span class="italic text-terracotta-400">para tu día a día.</span>
+      </h1>
+      <p class="text-lg text-ink-500 max-w-2xl leading-relaxed">
+        Sin reglas absolutas ni dietas milagrosas. Solo principios sencillos, basados
+        en evidencia y pensados para gente que tiene una vida fuera del supermercado.
+      </p>
+    </div>
+  </section>
+
+  <!-- Lista de 10 recomendaciones -->
+  <section class="pb-24">
+    <div class="container-narrow">
+      <ol class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {
+          recomendaciones.map((r, i) => (
+            <li class="card reveal" style={`transition-delay: ${(i % 4) * 80}ms`}>
+              <div class="flex items-start gap-5">
+                <span class="font-display italic text-3xl text-terracotta-400 leading-none mt-1">
+                  {r.numero}
+                </span>
+                <div class="flex-1">
+                  <h2 class="text-xl md:text-2xl mb-2">{r.titulo}</h2>
+                  <p class="text-ink-500 leading-relaxed text-[15px] mb-4">{r.resumen}</p>
+                  <p class="text-sm text-forest-700 bg-forest-50 rounded-lg px-4 py-3 border-l-2 border-forest-500">
+                    <span class="font-semibold">Tip: </span>
+                    {r.tip}
+                  </p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Situaciones cotidianas -->
+  <section class="py-24 bg-cream-100/60 grain border-y border-forest-100/60">
+    <div class="container-narrow">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="eyebrow">Vida real</span>
+        <h2 class="text-4xl md:text-5xl">Cuando la teoría se complica</h2>
+        <p class="mt-4 text-ink-500">
+          Trabajo, viajes, prisas. Comer bien también funciona en esos momentos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          situaciones.map((s, i) => (
+            <div class="card reveal" style={`transition-delay: ${i * 100}ms`}>
+              <h3 class="text-2xl mb-5 deco-line">{s.titulo}</h3>
+              <ul class="space-y-3">
+                {s.consejos.map((c) => (
+                  <li class="flex items-start gap-3 text-[15px] text-ink-500 leading-relaxed">
+                    <svg width="16" height="16" viewBox="0 0 16 16" class="text-forest-500 mt-1.5 shrink-0" fill="currentColor">
+                      <circle cx="8" cy="8" r="4" />
+                    </svg>
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24">
+    <div class="container-narrow text-center max-w-2xl mx-auto reveal">
+      <h2 class="text-4xl md:text-5xl mb-6">
+        ¿Te ha gustado? Esto se pone <span class="italic text-terracotta-400">mejor</span>.
+      </h2>
+      <p class="text-lg text-ink-500 mb-8">
+        Convierte estos principios en un menú semanal a tu medida con nuestro generador.
+      </p>
+      <a href="/generador" class="btn-primary">
+        Crear mi menú semanal
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,2 @@
+# Alias amigable para las Netlify Functions
+/api/*    /.netlify/functions/:splat   200
