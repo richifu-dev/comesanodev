@@ -45,7 +45,7 @@ const colorMap = {
   </section>
 
   <section class="pb-24">
-    <div class="container-narrow space-y-8">
+    <div class="container-narrow space-y-10">
       {
         menusEjemplo.map((menu, idx) => {
           const c = colorMap[menu.color] || colorMap.forest;
@@ -55,38 +55,56 @@ const colorMap = {
             { hora: 'Merienda', icono: '◑', texto: menu.merienda },
             { hora: 'Cena', icono: '☾', texto: menu.cena },
           ];
+          // Alterna lado de la imagen para variedad visual
+          const imagenIzquierda = idx % 2 === 0;
           return (
             <article
-              class={`reveal rounded-3xl ${c.bg} ${c.border} border p-8 md:p-12 grain relative overflow-hidden`}
+              class={`reveal rounded-3xl ${c.bg} ${c.border} border overflow-hidden grain relative`}
               id={menu.id}
             >
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
-                <header class="md:col-span-4">
-                  <span class={`inline-block text-xs font-semibold uppercase tracking-widest ${c.accent} mb-3`}>
-                    Menú {idx + 1} · {menu.eslogan}
-                  </span>
-                  <h2 class="text-3xl md:text-4xl mb-4 leading-tight">
-                    {menu.nombre}
-                  </h2>
-                  <p class="text-ink-500 leading-relaxed text-[15px]">
-                    {menu.descripcion}
-                  </p>
-                </header>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+                {/* Imagen */}
+                <div class={`lg:col-span-5 ${imagenIzquierda ? 'lg:order-1' : 'lg:order-2'} aspect-[4/3] lg:aspect-auto bg-forest-100 overflow-hidden`}>
+                  <img
+                    src={menu.imagen}
+                    alt={menu.imagenAlt}
+                    class="w-full h-full object-cover"
+                    width="1376"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
 
-                <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {items.map((item) => (
-                    <div class="bg-cream-50/80 rounded-2xl p-5 border border-cream-200/60">
-                      <div class="flex items-center gap-2 mb-2">
-                        <span class={`text-2xl ${c.accent}`} aria-hidden="true">
-                          {item.icono}
-                        </span>
-                        <span class={`text-xs font-semibold uppercase tracking-widest ${c.chip} px-2 py-0.5 rounded-full`}>
-                          {item.hora}
-                        </span>
+                {/* Contenido */}
+                <div class={`lg:col-span-7 p-8 md:p-10 ${imagenIzquierda ? 'lg:order-2' : 'lg:order-1'}`}>
+                  <header class="mb-6">
+                    <span class={`inline-block text-xs font-semibold uppercase tracking-widest ${c.accent} mb-3`}>
+                      Menú {idx + 1} · {menu.eslogan}
+                    </span>
+                    <h2 class="text-3xl md:text-4xl mb-3 leading-tight">
+                      {menu.nombre}
+                    </h2>
+                    <p class="text-ink-500 leading-relaxed text-[15px]">
+                      {menu.descripcion}
+                    </p>
+                  </header>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {items.map((item) => (
+                      <div class="bg-cream-50/80 rounded-2xl p-4 border border-cream-200/60">
+                        <div class="flex items-center gap-2 mb-1.5">
+                          <span class={`text-xl ${c.accent}`} aria-hidden="true">
+                            {item.icono}
+                          </span>
+                          <span class={`text-[10px] font-semibold uppercase tracking-widest ${c.chip} px-2 py-0.5 rounded-full`}>
+                            {item.hora}
+                          </span>
+                        </div>
+                        <p class="text-ink-700 text-sm leading-relaxed">{item.texto}</p>
                       </div>
-                      <p class="text-ink-700 text-[15px] leading-relaxed">{item.texto}</p>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
             </article>

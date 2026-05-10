@@ -11,6 +11,8 @@ export const menusEjemplo = [
     descripcion:
       'Verduras, legumbres, pescado, aceite de oliva y frutas de temporada. La forma de comer mejor estudiada del mundo.',
     color: 'forest',
+    imagen: '/images/pescado-vieiras.webp',
+    imagenAlt: 'Plato mediterráneo con pescado al horno, vieiras, verduras asadas, ensalada y pan',
     desayuno:
       'Tostada de pan integral con tomate rallado, aceite de oliva virgen extra y jamón ibérico. Café con leche y una pieza de fruta.',
     comida:
@@ -27,6 +29,8 @@ export const menusEjemplo = [
     descripcion:
       'Más proteína repartida a lo largo del día. Ideal si haces deporte o quieres saciedad sin contar calorías.',
     color: 'terracotta',
+    imagen: '/images/salmon-esparragos.webp',
+    imagenAlt: 'Filete de salmón a la plancha con espárragos verdes y quinoa con tomates cherry',
     desayuno:
       'Yogur griego natural con avena, arándanos y un puñado de nueces. Café o té sin azúcar.',
     comida:
@@ -43,6 +47,8 @@ export const menusEjemplo = [
     descripcion:
       'Centrado en legumbres, cereales integrales, huevos, lácteos, frutos secos y mucha verdura. Variedad y sabor.',
     color: 'sage',
+    imagen: '/images/batido-morado.webp',
+    imagenAlt: 'Batido morado de frutos rojos en un vaso con fresas, arándanos y menta encima',
     desayuno:
       'Porridge de avena con leche, plátano en rodajas, semillas de chía y un poco de canela. Té verde.',
     comida:
@@ -59,6 +65,8 @@ export const menusEjemplo = [
     descripcion:
       'Recetas sencillas, sabrosas y aceptadas por toda la mesa. Sin preparar comidas distintas para cada miembro.',
     color: 'forest',
+    imagen: '/images/pudin-chia.webp',
+    imagenAlt: 'Pudin de chía con frutos rojos, coco rallado y menta servido en un tarro de cristal',
     desayuno:
       'Leche con cacao puro sin azúcar y tostadas de pan integral con aguacate y huevo cocido. Fruta cortada para compartir.',
     comida:
@@ -75,6 +83,8 @@ export const menusEjemplo = [
     descripcion:
       'Demuestra que comer bien no es caro. Legumbres, huevos, verdura de temporada y cereales integrales como protagonistas.',
     color: 'terracotta',
+    imagen: '/images/bowl-frutas.webp',
+    imagenAlt: 'Bowl de frutas frescas variadas: fresas, frambuesas, arándanos y kiwi sobre madera',
     desayuno:
       'Avena cocida con leche, plátano y un poco de canela. Café.',
     comida:

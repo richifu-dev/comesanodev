@@ -52,4 +52,25 @@ import ContactForm from '../components/ContactForm.jsx';
       </div>
     </div>
   </section>
+
+  <!--
+    Formulario "fantasma" para Netlify Forms.
+    Netlify detecta los formularios leyendo el HTML estático en el build.
+    Como nuestro <ContactForm> se renderiza en cliente con React, Netlify no
+    lo vería. Este form oculto le dice "este formulario existe, registra estos
+    campos". Los envíos reales los hace el componente React por POST a "/".
+    Más info: https://docs.netlify.com/forms/setup/#javascript-forms
+  -->
+  <form
+    name="contacto"
+    netlify
+    netlify-honeypot="bot-field"
+    hidden
+  >
+    <input type="text" name="nombre" />
+    <input type="email" name="email" />
+    <input type="text" name="motivo" />
+    <textarea name="mensaje"></textarea>
+    <input type="checkbox" name="privacidad" />
+  </form>
 </BaseLayout>

@@ -69,11 +69,39 @@ export default function ContactForm() {
 
     setEstado('sending');
 
-    // Simulación de envío. Sustituir por una llamada real (Netlify Forms,
-    // Formspree, una Netlify Function dedicada, etc.) cuando proceda.
-    await new Promise((resolve) => setTimeout(resolve, 800));
+    try {
+      // Envío a Netlify Forms.
+      // Netlify intercepta los POST a la raíz con form-name y los registra
+      // en el panel de la web (Forms → contacto). El "form fantasma" en
+      // src/pages/contacto.astro hace que Netlify detecte el formulario al
+      // hacer el build con los nombres de campo correctos.
+      const formData = new URLSearchParams();
+      formData.append('form-name', 'contacto');
+      formData.append('nombre', form.nombre);
+      formData.append('email', form.email);
+      formData.append('motivo', form.motivo);
+      formData.append('mensaje', form.mensaje);
+      formData.append('privacidad', form.privacidad ? 'sí' : 'no');
 
-    setEstado('success');
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString(),
+      });
+
+      if (!res.ok) {
+        throw new Error(`Error ${res.status} al enviar el formulario`);
+      }
+
+      setEstado('success');
+    } catch (err) {
+      console.error('Error enviando formulario:', err);
+      setErrors({
+        general:
+          'No se pudo enviar el mensaje. Comprueba tu conexión y vuelve a intentarlo en un momento.',
+      });
+      setEstado('idle');
+    }
   }
 
   if (estado === 'success') {
@@ -107,8 +135,29 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
+      name="contacto"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
       className="rounded-3xl bg-cream-50 border border-forest-100 p-7 md:p-10 shadow-sm space-y-6"
     >
+      {/* Campo oculto requerido por Netlify Forms para identificar este form */}
+      <input type="hidden" name="form-name" value="contacto" />
+
+      {/* Honeypot: si un bot lo rellena, Netlify descarta el envío.
+          Está visualmente oculto pero accesible para que los bots lo vean. */}
+      <p className="hidden" aria-hidden="true">
+        <label>
+          No rellenes este campo: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+        </label>
+      </p>
+
+      {/* Mensaje de error general (si falla el envío) */}
+      {errors.general && (
+        <div className="rounded-xl bg-terracotta-50 border border-terracotta-200 p-4 text-sm text-terracotta-600">
+          {errors.general}
+        </div>
+      )}
+
       {/* Nombre */}
       <div>
         <label htmlFor="nombre" className="block text-sm font-semibold text-ink-900 mb-2">

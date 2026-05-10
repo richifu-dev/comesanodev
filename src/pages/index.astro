@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ScrubbingHero from '../components/ScrubbingHero.astro';
 
 const beneficios = [
   {
@@ -46,49 +47,26 @@ const pilares = [
   title="Comesano · Comer bien, sin complicarte"
   description="Recomendaciones prácticas, menús reales y un generador con inteligencia artificial que crea tu menú semanal personalizado en segundos."
 >
-  <!-- HERO -->
-  <section class="relative overflow-hidden grain">
-    <!-- Fondo decorativo -->
-    <div class="absolute inset-0 -z-10" aria-hidden="true">
-      <div class="absolute top-0 right-0 w-[60vw] h-[60vw] bg-forest-100/40 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4"></div>
-      <div class="absolute bottom-0 left-0 w-[40vw] h-[40vw] bg-terracotta-100/30 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3"></div>
-    </div>
+  <!-- HERO con vídeo controlado por scroll -->
+  <ScrubbingHero />
 
-    <div class="container-wide pt-20 md:pt-28 pb-20 md:pb-32">
-      <div class="max-w-4xl">
-        <span class="eyebrow animate-fade-in">Alimentación consciente · Sin dramas</span>
-
-        <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tightest text-forest-900 animate-fade-up">
-          Comer bien
-          <span class="italic text-terracotta-400 font-light">no tiene</span>
-          <br />
-          que ser difícil.
-        </h1>
-
-        <p class="mt-8 text-lg md:text-xl text-ink-500 max-w-2xl leading-relaxed animate-fade-up" style="animation-delay: 0.15s">
-          Recomendaciones prácticas, menús pensados para gente real y un generador
-          con inteligencia artificial que organiza tu semana en segundos.
-          Sin reglas estrictas. Sin culpa. Solo comida buena.
-        </p>
-
-        <div class="mt-10 flex flex-col sm:flex-row gap-4 animate-fade-up" style="animation-delay: 0.3s">
-          <a href="/generador" class="btn-primary">
-            Crear mi menú semanal
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-          <a href="/recomendaciones" class="btn-secondary">
-            Ver recomendaciones
-          </a>
-        </div>
+  <!-- Pilares: cuatro palabras como manifiesto -->
+  <section class="py-20 md:py-24 bg-cream-50 grain">
+    <div class="container-wide">
+      <div class="max-w-3xl mb-12 reveal">
+        <span class="eyebrow">Una idea sencilla</span>
+        <h2 class="text-3xl md:text-5xl leading-[1.05]">
+          Cuatro palabras que resumen lo que importa.
+        </h2>
       </div>
 
-      <!-- Pilares: cuatro palabras como manifiesto -->
-      <div class="mt-20 md:mt-28 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-2 border-t border-forest-200/60 pt-10 animate-fade-up" style="animation-delay: 0.45s">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-2 border-t border-forest-200/60 pt-10">
         {
-          pilares.map(({ palabra, detalle }) => (
-            <div class="md:border-r md:last:border-r-0 border-forest-200/60 md:pr-6">
+          pilares.map(({ palabra, detalle }, i) => (
+            <div
+              class="md:border-r md:last:border-r-0 border-forest-200/60 md:pr-6 reveal"
+              style={`transition-delay: ${i * 80}ms`}
+            >
               <p class="font-display italic text-3xl md:text-4xl text-forest-700 mb-2">
                 {palabra}.
               </p>
@@ -100,9 +78,69 @@ const pilares = [
     </div>
   </section>
 
-  <!-- ¿POR QUÉ COMER SANO? -->
+  <!-- Sección con imagen + texto: introducción a comer sano -->
+  <section class="py-20 md:py-28">
+    <div class="container-wide">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-6 reveal">
+          <div class="relative">
+            <img
+              src="/images/bowl-frutas.webp"
+              alt="Bowl de frutas frescas con fresas, frambuesas, arándanos y kiwi sobre madera rústica"
+              class="w-full h-auto rounded-3xl shadow-lg"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            />
+            <!-- Tarjetita decorativa flotante -->
+            <div class="hidden md:block absolute -bottom-6 -right-6 bg-cream-50 rounded-2xl shadow-xl p-5 max-w-[220px] border border-forest-100">
+              <p class="text-3xl font-display italic text-forest-700 leading-none mb-1">5</p>
+              <p class="text-xs uppercase tracking-widest text-ink-500">raciones de fruta y verdura al día</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 lg:pl-6 reveal">
+          <span class="eyebrow">Lo esencial</span>
+          <h2 class="text-4xl md:text-5xl mb-6 leading-[1.05]">
+            La comida real
+            <span class="italic text-terracotta-400">no necesita</span>
+            etiquetas.
+          </h2>
+          <p class="text-lg text-ink-500 leading-relaxed mb-5">
+            Olvídate de las dietas con nombre, los superalimentos de moda y los
+            productos "fitness" envasados. Una manzana sigue siendo una manzana,
+            unos garbanzos siguen siendo garbanzos, y eso es exactamente lo que
+            tu cuerpo entiende.
+          </p>
+          <p class="text-lg text-ink-500 leading-relaxed mb-8">
+            Comer bien empieza cuando la mayor parte de tu plato es comida que
+            no necesita una lista de ingredientes para explicarse.
+          </p>
+          <a href="/recomendaciones" class="btn-secondary">
+            Las 10 recomendaciones esenciales
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ¿POR QUÉ COMER SANO? - sección oscura con imagen de fondo -->
   <section class="py-24 md:py-32 bg-forest-700 text-cream-50 relative overflow-hidden grain">
-    <div class="container-narrow">
+    <!-- Imagen de fondo decorativa -->
+    <div class="absolute inset-y-0 right-0 w-1/2 hidden lg:block opacity-25" aria-hidden="true">
+      <img
+        src="/images/tomates-ajo.webp"
+        alt=""
+        class="w-full h-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-700 via-forest-700/80 to-transparent"></div>
+    </div>
+
+    <div class="container-narrow relative">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
         <div class="md:col-span-5 reveal">
           <span class="eyebrow text-terracotta-200">¿Por qué importa?</span>
@@ -142,28 +180,30 @@ const pilares = [
     </div>
   </section>
 
-  <!-- CTA al generador -->
-  <section class="py-24 md:py-32">
-    <div class="container-narrow">
-      <div class="relative rounded-3xl bg-gradient-to-br from-cream-100 via-cream-50 to-forest-50 border border-forest-200/60 overflow-hidden p-10 md:p-16 grain reveal">
-        <!-- Hoja decorativa -->
-        <svg
-          class="absolute -right-10 -bottom-10 w-64 h-64 text-forest-200/50"
-          viewBox="0 0 200 200"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M20 180C20 90 90 20 180 20C180 110 110 180 20 180Z" />
-        </svg>
+  <!-- CTA al generador con imagen -->
+  <section class="py-24 bg-cream-100/40">
+    <div class="container-wide">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+        <div class="md:col-span-5 reveal">
+          <img
+            src="/images/pimiento-brocoli.webp"
+            alt="Pimiento rojo y brócoli sobre una tabla de madera junto a una ventana"
+            class="w-full h-auto rounded-3xl shadow-md"
+            width="1376"
+            height="768"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
 
-        <div class="relative max-w-2xl">
+        <div class="md:col-span-7 md:pl-6 reveal">
           <span class="eyebrow">El plato fuerte de esta web</span>
           <h2 class="text-4xl md:text-5xl mb-6 leading-tight">
             Tu menú semanal,
             <span class="italic text-terracotta-400">hecho a medida</span>
             por una IA.
           </h2>
-          <p class="text-lg text-ink-500 leading-relaxed mb-8">
+          <p class="text-lg text-ink-500 leading-relaxed mb-8 max-w-xl">
             Cuéntanos qué te gusta comer, qué quieres evitar y cuánto tiempo tienes
             para cocinar. En menos de un minuto tendrás un menú completo de lunes a
             domingo, con lista de la compra incluida.
@@ -182,8 +222,8 @@ const pilares = [
     </div>
   </section>
 
-  <!-- Bloque secundario: tres caminos -->
-  <section class="pb-24">
+  <!-- Bloque secundario: tres caminos con miniatura -->
+  <section class="py-24">
     <div class="container-narrow">
       <div class="text-center max-w-2xl mx-auto mb-16 reveal">
         <span class="eyebrow">Empieza por donde quieras</span>
@@ -191,40 +231,77 @@ const pilares = [
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <a href="/recomendaciones" class="card group reveal hover:border-forest-300 block">
-          <div class="text-terracotta-400 mb-4 text-3xl font-display italic">a.</div>
-          <h3 class="text-2xl mb-3">Aprende lo básico</h3>
-          <p class="text-ink-500 text-[15px] leading-relaxed mb-4">
-            Diez recomendaciones claras para mejorar tu día a día sin volverte loco.
-            Lo esencial, en lenguaje humano.
-          </p>
-          <span class="text-forest-700 font-medium text-sm group-hover:gap-3 inline-flex items-center gap-2 transition-all">
-            Ir a recomendaciones <span aria-hidden="true">→</span>
-          </span>
+        <a href="/recomendaciones" class="group reveal block rounded-2xl overflow-hidden bg-cream-50 border border-forest-100/60 hover:border-forest-300 hover:shadow-lg transition-all">
+          <div class="aspect-[5/3] overflow-hidden bg-forest-100">
+            <img
+              src="/images/tomates-ajo.webp"
+              alt="Tomates cherry y ajo sobre fondo oscuro"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="p-7">
+            <div class="text-terracotta-400 mb-3 text-2xl font-display italic">a.</div>
+            <h3 class="text-xl mb-3">Aprende lo básico</h3>
+            <p class="text-ink-500 text-[15px] leading-relaxed mb-4">
+              Diez recomendaciones claras para mejorar tu día a día sin volverte loco.
+            </p>
+            <span class="text-forest-700 font-medium text-sm group-hover:gap-3 inline-flex items-center gap-2 transition-all">
+              Ir a recomendaciones <span aria-hidden="true">→</span>
+            </span>
+          </div>
         </a>
 
-        <a href="/menus" class="card group reveal hover:border-forest-300 block" style="transition-delay: 0.1s">
-          <div class="text-terracotta-400 mb-4 text-3xl font-display italic">b.</div>
-          <h3 class="text-2xl mb-3">Inspírate con menús</h3>
-          <p class="text-ink-500 text-[15px] leading-relaxed mb-4">
-            Cinco propuestas de menú diario reales: mediterráneo, vegetariano, alto en
-            proteína, familiar y económico.
-          </p>
-          <span class="text-forest-700 font-medium text-sm group-hover:gap-3 inline-flex items-center gap-2 transition-all">
-            Ver menús <span aria-hidden="true">→</span>
-          </span>
+        <a href="/menus" class="group reveal block rounded-2xl overflow-hidden bg-cream-50 border border-forest-100/60 hover:border-forest-300 hover:shadow-lg transition-all" style="transition-delay: 0.1s">
+          <div class="aspect-[5/3] overflow-hidden bg-forest-100">
+            <img
+              src="/images/salmon-esparragos.webp"
+              alt="Salmón a la plancha con espárragos verdes y quinoa con tomates"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="p-7">
+            <div class="text-terracotta-400 mb-3 text-2xl font-display italic">b.</div>
+            <h3 class="text-xl mb-3">Inspírate con menús</h3>
+            <p class="text-ink-500 text-[15px] leading-relaxed mb-4">
+              Cinco propuestas reales: mediterráneo, vegetariano, alto en proteína,
+              familiar y económico.
+            </p>
+            <span class="text-forest-700 font-medium text-sm group-hover:gap-3 inline-flex items-center gap-2 transition-all">
+              Ver menús <span aria-hidden="true">→</span>
+            </span>
+          </div>
         </a>
 
-        <a href="/generador" class="card group reveal hover:border-forest-300 block" style="transition-delay: 0.2s">
-          <div class="text-terracotta-400 mb-4 text-3xl font-display italic">c.</div>
-          <h3 class="text-2xl mb-3">Genera el tuyo</h3>
-          <p class="text-ink-500 text-[15px] leading-relaxed mb-4">
-            Usa el generador con IA para crear un menú semanal completo a tu medida.
-            Tan personal como tú quieras.
-          </p>
-          <span class="text-forest-700 font-medium text-sm group-hover:gap-3 inline-flex items-center gap-2 transition-all">
-            Abrir generador <span aria-hidden="true">→</span>
-          </span>
+        <a href="/generador" class="group reveal block rounded-2xl overflow-hidden bg-cream-50 border border-forest-100/60 hover:border-forest-300 hover:shadow-lg transition-all" style="transition-delay: 0.2s">
+          <div class="aspect-[5/3] overflow-hidden bg-forest-100">
+            <img
+              src="/images/pudin-chia.webp"
+              alt="Pudin de chía con frutos rojos, coco y menta en un tarro de cristal"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="p-7">
+            <div class="text-terracotta-400 mb-3 text-2xl font-display italic">c.</div>
+            <h3 class="text-xl mb-3">Genera el tuyo</h3>
+            <p class="text-ink-500 text-[15px] leading-relaxed mb-4">
+              Usa el generador con IA para crear un menú semanal completo a tu medida.
+            </p>
+            <span class="text-forest-700 font-medium text-sm group-hover:gap-3 inline-flex items-center gap-2 transition-all">
+              Abrir generador <span aria-hidden="true">→</span>
+            </span>
+          </div>
         </a>
       </div>
     </div>

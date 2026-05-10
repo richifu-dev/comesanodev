@@ -1,0 +1,168 @@
+---
+/**
+ * ScrubbingHero - Hero del Home con vídeo controlado por scroll.
+ *
+ * Cómo funciona:
+ * - El vídeo está en posición sticky ocupando toda la altura del viewport.
+ * - Un contenedor padre con altura mayor (200vh por defecto) define cuánto
+ *   scroll equivale a la duración total del vídeo.
+ * - Un script JS escucha el scroll y mapea la posición del scroll dentro
+ *   del contenedor a video.currentTime.
+ * - Encima del vídeo, el contenido textual hace fade-in/out según el progreso.
+ * - Si el usuario tiene `prefers-reduced-motion`, el vídeo se muestra estático
+ *   (primer frame) sin scrubbing, por accesibilidad.
+ */
+---
+
+<section
+  id="scrubbing-hero"
+  class="relative"
+  style="height: 220vh;"
+  data-scrubbing-hero
+>
+  <!-- Sticky wrapper: queda fijo en pantalla mientras se hace scroll dentro de la sección -->
+  <div class="sticky top-0 h-screen w-full overflow-hidden bg-forest-900">
+    <!-- Vídeo de fondo -->
+    <video
+      id="hero-video"
+      class="absolute inset-0 w-full h-full object-cover opacity-90"
+      poster="/images/hero-poster.webp"
+      muted
+      playsinline
+      preload="auto"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <source src="/images/hero-loop.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Capa oscura para legibilidad del texto -->
+    <div class="absolute inset-0 bg-gradient-to-b from-forest-900/60 via-forest-900/45 to-forest-900/85" aria-hidden="true"></div>
+    <!-- Viñeta lateral izquierda extra para reforzar el contraste con el texto principal -->
+    <div class="absolute inset-0 bg-gradient-to-r from-forest-900/70 via-forest-900/20 to-transparent" aria-hidden="true"></div>
+
+    <!-- Grano decorativo -->
+    <div
+      class="absolute inset-0 opacity-[0.06] mix-blend-overlay pointer-events-none"
+      style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E&quot;);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Contenido textual encima -->
+    <div class="relative z-10 h-full flex items-center">
+      <div class="container-wide w-full">
+        <div class="max-w-4xl" data-hero-content>
+          <span class="inline-block text-xs uppercase tracking-[0.2em] text-terracotta-200 font-medium mb-5 animate-fade-in">
+            Alimentación consciente · Sin dramas
+          </span>
+
+          <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[8rem] leading-[0.9] tracking-tightest text-cream-50 animate-fade-up">
+            Comer bien
+            <span class="italic text-terracotta-200 font-light">no tiene</span>
+            <br />
+            que ser difícil.
+          </h1>
+
+          <p class="mt-8 text-lg md:text-xl text-cream-100/90 max-w-2xl leading-relaxed animate-fade-up" style="animation-delay: 0.15s">
+            Recomendaciones prácticas, menús pensados para gente real y un generador
+            con inteligencia artificial que organiza tu semana en segundos.
+          </p>
+
+          <div class="mt-10 flex flex-col sm:flex-row gap-4 animate-fade-up" style="animation-delay: 0.3s">
+            <a href="/generador" class="btn-primary !bg-cream-50 !text-forest-900 hover:!bg-cream-100">
+              Crear mi menú semanal
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="/recomendaciones" class="btn-secondary !bg-transparent !text-cream-50 !border-cream-50/30 hover:!bg-cream-50/10 hover:!border-cream-50/60">
+              Ver recomendaciones
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicador de scroll -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-cream-100/60 text-xs uppercase tracking-widest flex flex-col items-center gap-2 animate-slow-pulse" aria-hidden="true">
+      <span>Desliza</span>
+      <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
+        <rect x="1" y="1" width="12" height="18" rx="6" stroke="currentColor" stroke-width="1"/>
+        <circle cx="7" cy="6" r="1.5" fill="currentColor">
+          <animate attributeName="cy" values="6;14;6" dur="2s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script>
+  /**
+   * Sincroniza video.currentTime con el scroll dentro de la sección padre.
+   * Usa requestAnimationFrame para que sea suave y eficiente.
+   */
+  const section = document.querySelector('[data-scrubbing-hero]') as HTMLElement | null;
+  const video = document.getElementById('hero-video') as HTMLVideoElement | null;
+  const heroContent = document.querySelector('[data-hero-content]') as HTMLElement | null;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (section && video && !reduceMotion) {
+    let scrollProgress = 0;
+    let targetTime = 0;
+    let rafId: number | null = null;
+
+    // Asegurar que el vídeo no se reproduce solo
+    video.pause();
+
+    const updateTime = () => {
+      const rect = section.getBoundingClientRect();
+      const scrollableHeight = rect.height - window.innerHeight;
+      // Progreso 0..1: cuánto ha avanzado el usuario dentro de la sección
+      scrollProgress = Math.max(0, Math.min(1, -rect.top / scrollableHeight));
+
+      if (video.duration && Number.isFinite(video.duration)) {
+        targetTime = scrollProgress * video.duration;
+        // Asignación directa: los keyframes frecuentes hacen que sea suave
+        video.currentTime = targetTime;
+      }
+
+      // Fade del contenido textual conforme avanza el scrub.
+      // Hasta el 40% se ve completo; entre 40-85% se desvanece y sube ligeramente.
+      if (heroContent) {
+        const fadeStart = 0.4;
+        const fadeEnd = 0.85;
+        let opacity = 1;
+        let translateY = 0;
+        if (scrollProgress > fadeStart) {
+          const t = Math.min(1, (scrollProgress - fadeStart) / (fadeEnd - fadeStart));
+          opacity = Math.max(0, 1 - t);
+          translateY = -t * 40;
+        }
+        heroContent.style.opacity = String(opacity);
+        heroContent.style.transform = `translateY(${translateY}px)`;
+      }
+
+      rafId = null;
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateTime);
+      }
+    };
+
+    // Esperamos a que los metadatos estén cargados para conocer la duración
+    if (video.readyState >= 1) {
+      updateTime();
+    } else {
+      video.addEventListener('loadedmetadata', updateTime, { once: true });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  } else if (video && reduceMotion) {
+    // Usuarios con motion reducido: pausa en el primer frame
+    video.pause();
+    video.currentTime = 0;
+  }
+</script>
